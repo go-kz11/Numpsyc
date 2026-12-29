@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Разборы по дате рождения</title>
-<meta name="claude:search" content="Сайт онлайн-разборов по дате рождения: квадрат Пифагора, совместимость пар, Human Design по бодиграфу, астрологический прогноз и два комплекса, с ценами в тенге. Посетитель считает свою психоматрицу, собирает заявку с суммой и отправляет её в WhatsApp, читает отзывы клиентов. Жёлтый первый экран, светлые скруглённые карточки. Лендинг, landing page, numerology.">
+<title>Numpsyc онлайн-разборы</title>
+<meta name="claude:search" content="Numpsyc, сайт онлайн-разборов по дате рождения: квадрат Пифагора, совместимость пар, Human Design по бодиграфу, астрологический прогноз два комплекса и экспресс за 3 часа, с ценами в тенге, рублях и сомах. Посетитель считает свою психоматрицу, собирает заявку с суммой и отправляет её в WhatsApp, читает отзывы клиентов. Жёлтый первый экран, светлые скруглённые карточки. Лендинг, landing page, numerology.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Vollkorn:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2a2d32;--soft:#5d6067;--sand:#f3f2ec;--yel:#f4dc6b;--mint:#dcebdc;--peach:#fbdfcf;--sky:#d3e6ee;--red:#c8452f}
@@ -10,7 +11,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;color-scheme:light}
 .band{padding:clamp(48px,7vw,96px) max(16px,5vw,calc((100vw - 1240px)/2))}
-h1,h2,h3{font-family:Vollkorn,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3{font-variant-numeric:lining-nums;font-family:Vollkorn,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(33px,4.3vw,50px)}h2{font-size:clamp(32px,4vw,44px);margin-bottom:28px}h3{font-size:25px}
 p{margin:12px 0;max-width:62ch}a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:30px;background:var(--ink);color:#fff;font:600 17px "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
@@ -18,7 +19,8 @@ p{margin:12px 0;max-width:62ch}a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .top{background:var(--yel);padding-top:18px}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:clamp(28px,5vw,64px)}
-nav b{font:700 23px Vollkorn,serif;margin-right:auto}
+nav b{display:flex;align-items:center;gap:16px;font:700 clamp(30px,3.4vw,40px)/1 Vollkorn,serif;margin-right:auto}
+nav img{width:clamp(72px,8vw,100px);height:auto;border-radius:50%}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero p{font-size:19px}
@@ -39,10 +41,11 @@ input[type=text],input[type=date],input[type=time],textarea{width:100%;min-heigh
 .need{font-size:15px}
 .serv .btn{margin-top:14px}
 .sand{background:var(--sand)}
-.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .packs article{display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:28px}
 .packs ul{list-style:none;padding:0;margin:16px 0 24px}.packs li{padding:9px 0;border-top:1px solid #dddcd2}
-.packs .btn{margin-top:auto}
+.packs .btn{margin-top:auto}.packs .fast{background:var(--ink);color:#fff}.fast .eq,.fast small{color:#d9dade}
+.eq{margin:0 0 6px;font-size:14px;color:#54575e}.price+.eq{margin-top:0}.eq span{white-space:nowrap}.note{font-size:14px;color:var(--soft)}.fmt{font-size:19px;font-weight:500;margin-top:26px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0;margin:0;list-style:none}
 .steps li{border-top:4px solid var(--yel);padding-top:18px}
 .order{background:var(--mint);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -53,17 +56,15 @@ small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 #err{color:#a8301c;font-weight:500;margin:0}#err:empty{display:none}
 #out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sand);border-radius:14px;padding:16px;font:16px/1.5 "Golos Text",sans-serif;margin:10px 0}
 #done .btn{margin:0 8px 8px 0}[hidden]{display:none!important}
-details{border-top:1px solid #d5d4ca;padding:6px 0}details:last-of-type{border-bottom:1px solid #d5d4ca}
-summary{cursor:pointer;font-weight:600;font-size:19px;padding:14px 0}
 .rev{background:var(--yel)}.rev h2{margin-bottom:0}.rev div{columns:3;column-gap:28px;margin-top:32px}.rev img{display:block;height:auto;max-width:100%;break-inside:avoid;margin-bottom:26px}
 footer{background:var(--ink);color:#fff}footer p{color:#d9dade}footer b{font:700 25px Vollkorn,serif}
 @media(max-width:1000px){.rev div{columns:2}}@media(max-width:600px){.rev div{columns:1}}
 @media(max-width:860px){.hero,.order,.serv article,.packs,.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}nav b{width:100%}nav{gap:0 18px}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}nav b{width:100%;margin-bottom:6px}nav{gap:0 13px}nav a{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="band top">
-<nav aria-label="Главное меню"><b>Разборы онлайн</b><a href="#uslugi">Услуги</a><a href="#kompleksy">Комплексы</a><a href="#otzyvy">Отзывы</a><a href="#voprosy">Вопросы</a><a href="#zayavka">Заявка</a></nav>
+<nav aria-label="Главное меню"><b><img src="avatar.webp" alt="" width="400" height="400">Numpsyc</b><a href="#uslugi">Услуги</a><a href="#kompleksy">Комплексы</a><a href="#otzyvy">Отзывы</a><a href="#zayavka">Заявка</a></nav>
 <div class="hero"><div>
 <h1>Узнайте себя, свои сильные стороны и постройте гармоничные отношения</h1>
 <p>Индивидуальные онлайн-разборы на стыке психологии, нумерологии (квадрат Пифагора), Human Design и астрологии.</p>
@@ -77,7 +78,9 @@ footer{background:var(--ink);color:#fff}footer p{color:#d9dade}footer b{font:700
 <main>
 <section class="band" id="uslugi"><h2>Мои услуги</h2><div class="serv" id="serv"></div></section>
 
-<section class="band sand" id="kompleksy"><h2>Закажите два разбора сразу и сэкономьте</h2><div class="packs" id="packs"></div></section>
+<section class="band sand" id="kompleksy"><h2>Закажите два разбора сразу и сэкономьте</h2><div class="packs" id="packs"></div>
+<p class="fmt">Любой разбор вы получите файлом Word или PDF.</p>
+<p class="note">Основная цена указана в тенге. Рубли и сомы пересчитаны примерно, по курсу на 29.12.2026.</p></section>
 
 <section class="band rev" id="otzyvy"><h2>Что пишут после разбора</h2><p>Сообщения клиентов из WhatsApp. Имена и личные данные скрыты.</p><div>
 <img src="reviews/2.webp" width="559" height="302" style="width:92%" loading="lazy" alt="Отзыв: Извините, что так поздно пишу, только дочитала. Спасибо вам большое, про эгоизм, про привычку расставаться и быстрая потеря интереса прям в точку, прочитала всё с удовольствием, спасибо большое ещё раз, прочитаю все книги, которые вы посоветовали">
@@ -93,7 +96,7 @@ footer{background:var(--ink);color:#fff}footer p{color:#d9dade}footer b{font:700
 <section class="band"><h2>Как оформить заказ</h2><ol class="steps">
 <li><h3>Выберите разбор</h3><p>Один или комплекс из двух. Стоимость сразу видна в форме заявки.</p></li>
 <li><h3>Напишите мне в WhatsApp</h3><p>Для анализа личности и совместимости нужны имя и дата рождения, а также время, если знаете. Для Human Design и прогноза: имя, точная дата, время и город рождения.</p></li>
-<li><h3>Получите разбор онлайн</h3><p>Анализ личности готов за 1–3 дня, астрологический прогноз за 2 дня. Сроки остальных разборов уточните в переписке.</p></li></ol></section>
+<li><h3>Получите разбор онлайн</h3><p>Анализ личности готов за 1–3 дня, астрологический прогноз за 2 дня. Если нужно быстрее, закажите экспресс за 3 часа. Файл придёт в Word или PDF.</p></li></ol></section>
 
 <section class="band order" id="zayavka"><div><h2>Соберите заявку</h2>
 <p>Отметьте разборы и заполните данные. Сайт составит сообщение и откроет его в WhatsApp, вам останется нажать «Отправить».</p>
@@ -114,26 +117,24 @@ footer{background:var(--ink);color:#fff}footer p{color:#d9dade}footer b{font:700
 <div class="w" id="done" hidden><strong id="dh" tabindex="-1">Сообщение готово, осталось отправить</strong><div id="out"></div><span id="links"></span><button type="button" class="btn" id="copy">Скопировать</button></div>
 </form></section>
 
-<section class="band" id="voprosy"><h2>Частые вопросы</h2>
-<details open><summary>Я не знаю время рождения. Что делать?</summary><p>Для психоматрицы хватит имени и даты, время лишь дополняет разбор. Для Human Design и астрологического прогноза нужно точное время: попробуйте уточнить его у родных или в документах из роддома.</p></details>
-<details><summary>Что нужно для разбора совместимости?</summary><p>Имена и даты рождения обоих партнёров. Если знаете время рождения, напишите и его.</p></details>
-<details><summary>Чем психоматрица отличается от бодиграфа?</summary><p>Психоматрицу рассчитывают по цифрам даты рождения. Бодиграф строят по дате, времени и месту рождения, это карта из системы «Дизайн человека».</p></details>
-<details><summary>В каком виде я получу разбор?</summary><p>Полный анализ личности приходит файлом Word на 12–20 листов, на русском языке. Формат остальных разборов уточните в WhatsApp.</p></details>
-<details><summary>Это заменяет врача или психотерапевта?</summary><p>Нет. Разборы помогают посмотреть на себя со стороны, но это не медицинская и не психотерапевтическая помощь.</p></details></section>
 </main>
-<footer class="band"><b>Разборы онлайн</b><p>WhatsApp: <a href="https://wa.me/77471719588" target="_blank" rel="noopener">+7 747 171 9588</a></p><p>Разборы носят информационный характер и не заменяют консультацию врача, психотерапевта, юриста или финансового специалиста.</p><p><a href="#zayavka">Перейти к заявке</a></p></footer>
+<footer class="band"><b>Numpsyc</b><p>WhatsApp: <a href="https://wa.me/77471719588" target="_blank" rel="noopener">+7 747 171 9588</a></p><p>Разборы носят информационный характер и не заменяют консультацию врача, психотерапевта, юриста или финансового специалиста.</p><p><a href="#zayavka">Перейти к заявке</a></p></footer>
 
 <script>{
 // Номер WhatsApp: только цифры, с кодом страны
 const WA='77471719588';
 const tg=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₸';
+// Курс: сколько тенге стоит 1 рубль и 1 сом (Нацбанк РК, 29.12.2026). При обновлении поменяйте дату под комплексами
+const RUB=5.54,KGS=5.22,FAST=3000;
+const con=(n,k)=>String(Math.round(n/k/10)*10).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+const eq=n=>`≈\u00a0${con(n,RUB)}\u00a0₽ · ${con(n,KGS)}\u00a0сом`;
 const $=i=>document.getElementById(i);
 const grid=(x,y,f)=>[...Array(9)].map((_,i)=>`<rect x="${x+i%3*30}" y="${y+(i/3|0)*30}" width="27" height="27" rx="7" fill="${f}"/>`).join('');
 const ray=(a,r)=>[100+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180)].map(n=>n.toFixed(1));
 const line=(a,b,s,w)=>`<path d="M${a}L${b}" stroke="${s}" stroke-width="${w}"/>`;
 const ink='#2a2d32',red='#c8452f',yel='#f4dc6b';
 const S=[
-{id:'matrix',t:'Полный анализ личности по квадрату Пифагора',c:'--sky',p:5700,old:0,d:'Глубокий психологический портрет, который поможет лучше понять себя и раскрыть свой потенциал.',n:'Файл Word на 12–20 листов, на русском языке. Готов за 1–3 дня.',l:['Все ваши коды: код миллионера, альфа-/бета-самка и другие', 'Полный разбор характера, таланты, сильные и слабые стороны', 'Потребности и предназначение', 'Личная жизнь: сексуальность, взаимодействие с мужчинами, темперамент, роль в семье и какой вы родитель', 'Профориентация: сферы, которые принесут успех, и ваши отношения с деньгами', 'Бонус: персональные рекомендации'],
+{id:'matrix',t:'Полный анализ личности по квадрату Пифагора',c:'--sky',p:5700,old:0,d:'Глубокий психологический портрет, который поможет лучше понять себя и раскрыть свой потенциал.',n:'Файл Word или PDF на 12–20 листов, на русском языке. Готов за 1–3 дня.',l:['Все ваши коды: код миллионера, альфа-/бета-самка и другие', 'Полный разбор характера, таланты, сильные и слабые стороны', 'Потребности и предназначение', 'Личная жизнь: сексуальность, взаимодействие с мужчинами, темперамент, роль в семье и какой вы родитель', 'Профориентация: сферы, которые принесут успех, и ваши отношения с деньгами', 'Бонус: персональные рекомендации'],
  v:`<rect x="20" y="20" width="160" height="160" rx="24" fill="#fff"/>`+[1,4,7,2,5,8,3,6,9].map((n,i)=>`<rect x="${32+i%3*47}" y="${32+(i/3|0)*47}" width="42" height="42" rx="10" fill="${i==4?ink:i%2?'#d3e6ee':yel}"/><text x="${53+i%3*47}" y="${61+(i/3|0)*47}" text-anchor="middle" font-family="Vollkorn,serif" font-weight="700" font-size="23" fill="${i==4?'#fff':ink}">${n}</text>`).join('')},
 {id:'pair',t:'Совместимость пары по психоматрице',c:'--peach',p:5800,old:14600,d:'Узнайте, как устроены ваши отношения и как сделать их крепче.',n:'Доступна оплата через Kaspi Red.',l:['Характеры в паре: тип восприятия и способы мотивации партнёра', 'Энергетическая и сексуальная совместимость, склонность к созависимости', 'Брак: какой партнёр в быту и родительстве, есть ли риски измен и сложности в отношениях', 'Кармические узлы и задачи: зачем вы встретились, есть ли кармический долг, урок или незавершённый сценарий', 'Точки роста: как преодолевать конфликты и расти вместе', 'Рекомендации от дипломированного психолога'],
  v:`<g transform="rotate(-8 80 80)"><rect x="12" y="22" width="107" height="107" rx="20" fill="#fff"/>${grid(22,32,red)}</g><g transform="rotate(7 130 130)"><rect x="80" y="76" width="107" height="107" rx="20" fill="${ink}"/>${grid(90,86,yel)}</g>`},
@@ -142,11 +143,11 @@ const S=[
 {id:'astro',t:'Астрологический прогноз на 3 сферы',c:'--sand',p:3400,old:0,d:'Подробный взгляд в будущее, который поможет спланировать важные шаги.',n:'Готов за 2 дня. Нужны точное время и город рождения.',l:['Отношения: ответ на ваш индивидуальный запрос', 'Деньги и финансовые перспективы', 'Общий прогноз на ближайшие 3 года'],
  v:`<circle cx="100" cy="100" r="92" fill="${ink}"/><circle cx="100" cy="100" r="68" fill="#fff"/>`+[...Array(12)].map((_,i)=>line(ray(i*30,68),ray(i*30,92),'#fff',2)).join('')+[[10,130],[130,250],[250,10],[70,190]].map(([a,b])=>line(ray(a,56),ray(b,56),red,2)).join('')+[10,70,130,190,250].map((a,i)=>`<circle cx="${ray(a,56)[0]}" cy="${ray(a,56)[1]}" r="${8+i%3*2}" fill="${i%2?ink:'#e9c83f'}"/>`).join('')}];
 const P=[['Личностный анализ + Совместимость',['matrix','pair'],10000,11500,'Полный разбор вашей личности по психоматрице и глубокий анализ вашей пары.'],['Личностный анализ + Human Design',['matrix','body'],11000,12300,'Максимальное погружение в себя: анализ по квадрату Пифагора и разбор вашего бодиграфа.']];
-const cost=(p,o)=>`<p class="price">${tg(p)}${o?` <s>${tg(o)}</s>`:''}</p>`;
+const cost=(p,o)=>`<p class="price">${tg(p)}${o?` <s>${tg(o)}</s>`:''}</p><p class="eq"><span>≈ ${con(p,RUB)} ₽${o?` <s>${con(o,RUB)} ₽</s>`:''}</span> · <span>${con(p,KGS)} сом${o?` <s>${con(o,KGS)} сом</s>`:''}</span></p>`;
 const by=i=>S.find(s=>s.id==i);
 $('serv').innerHTML=S.map(s=>`<article style="background:var(${s.c})"><div><svg viewBox="0 0 200 200" fill="none" aria-hidden="true">${s.v}</svg><h3>${s.t}</h3><p>${s.d}</p>${cost(s.p,s.old)}<p class="need">${s.n}</p><button class="btn" data-pick="${s.id}" aria-label="Заказать: ${s.t}">Заказать</button></div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-$('packs').innerHTML=P.map(([t,a,p,o,d])=>`<article><h3>${t}</h3><p>${d}</p>${cost(p,o)}<p>Экономия ${tg(o-p)}</p><button class="btn yel" data-pick="${a}" aria-label="Заказать комплекс: ${t}">Заказать комплекс</button></article>`).join('');
-$('checks').innerHTML=S.map(s=>`<label class="ch"><input type="checkbox" id="s-${s.id}"><span>${s.t}<small>${tg(s.p)}</small></span></label>`).join('');
+$('packs').innerHTML=P.map(([t,a,p,o,d])=>`<article><h3>${t}</h3><p>${d}</p>${cost(p,o)}<p>Экономия ${tg(o-p)}<small>${eq(o-p)}</small></p><button class="btn yel" data-pick="${a}" aria-label="Заказать комплекс: ${t}">Заказать комплекс</button></article>`).join('')+`<article class="fast"><h3>Экспресс за 3 часа</h3><p>Нужно срочно? Добавьте экспресс к заказу, и разбор будет готов в течение 3 часов.</p><p class="price">+${tg(FAST)}</p><p class="eq">${eq(FAST)}</p><p>К стоимости заказа</p><button class="btn yel" id="addfast">Добавить экспресс</button></article>`;
+$('checks').innerHTML=S.map(s=>`<label class="ch"><input type="checkbox" id="s-${s.id}"><span>${s.t}<small>${tg(s.p)} (${eq(s.p)})</small></span></label>`).join('')+`<label class="ch"><input type="checkbox" id="s-fast"><span>Экспресс за 3 часа<small>+${tg(FAST)} (${eq(FAST)})</small></span></label>`;
 
 // Квадрат Пифагора, классический расчёт
 const sum=n=>[...String(Math.abs(n))].reduce((a,d)=>a+ +d,0);
@@ -165,19 +166,20 @@ draw();
 const on=i=>$('s-'+i).checked;
 const exact=()=>on('body')||on('astro');
 // Сумма: применяется один самый выгодный комплекс
-const total=()=>{const full=S.reduce((a,s)=>a+(on(s.id)?s.p:0),0),off=Math.max(0,...P.filter(p=>p[1].every(on)).map(p=>p[3]-p[2]));return [full-off,off]};
-const sync=()=>{const [t,o]=total();$('total').innerHTML=t?`Итого: <b>${tg(t)}</b>${o?`, скидка за комплекс ${tg(o)}`:''}`:'';document.querySelectorAll('.two').forEach(e=>e.hidden=!on('pair'));
+const total=()=>{const full=S.reduce((a,s)=>a+(on(s.id)?s.p:0),0),off=Math.max(0,...P.filter(p=>p[1].every(on)).map(p=>p[3]-p[2]));return [full?full-off+(on('fast')?FAST:0):0,off]};
+const sync=()=>{const [t,o]=total();$('total').innerHTML=t?`Итого: <b>${tg(t)}</b>${o?`, скидка за комплекс ${tg(o)}`:''}<small>${eq(t)}</small>`:'';document.querySelectorAll('.two').forEach(e=>e.hidden=!on('pair'));
  $('tmh').textContent=exact()?'Обязательно для выбранного разбора':'Если знаете';$('plh').textContent=exact()?'Обязательно для выбранного разбора':'По желанию';};
 $('form').addEventListener('input',()=>{sync();$('done').hidden=true;$('err').textContent=''});
 $('form').addEventListener('change',sync);sync();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const a=b.dataset.pick.split(',');
  S.forEach(s=>{const c=$('s-'+s.id),w=a.includes(s.id);if(c.checked!=w){c.checked=w;c.dispatchEvent(new Event('input',{bubbles:true}))}});
  $('zayavka').scrollIntoView();$('nm').focus({preventScroll:true})});
+$('addfast').addEventListener('click',()=>{if(!on('fast'))$('s-fast').click();$('zayavka').scrollIntoView();$('s-matrix').focus({preventScroll:true})});
 const ru=v=>v.split('-').reverse().join('.');
 $('form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),L=S.filter(s=>on(s.id));
  const bad=!L.length?['s-matrix','Отметьте хотя бы один разбор.']:!v('nm')?['nm','Напишите имя.']:!v('bd')?['bd','Укажите дату рождения.']:exact()&&!v('tm')?['tm','Для этого разбора нужно точное время рождения.']:exact()&&!v('pl')?['pl','Для этого разбора нужен город рождения.']:on('pair')&&!v('nm2')?['nm2','Напишите имя партнёра.']:on('pair')&&!v('bd2')?['bd2','Укажите дату рождения партнёра.']:0;
  $('done').hidden=!!bad;$('err').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return}
- const t=['Здравствуйте! Хочу заказать:',...L.map(s=>'• '+s.t),'Сумма: '+tg(total()[0]).replace(/\u00a0/g,' '),'','Имя: '+v('nm'),'Дата рождения: '+ru(v('bd')),v('tm')&&'Время рождения: '+v('tm'),v('pl')&&'Город рождения: '+v('pl'),on('pair')&&`Партнёр: ${v('nm2')}, ${ru(v('bd2'))}${v('tm2')?', '+v('tm2'):''}`,v('q')&&'Вопрос: '+v('q')].filter(x=>x||x==='').filter((x,i)=>x||i==L.length+2).join('\n');
+ const t=['Здравствуйте! Хочу заказать:',...L.map(s=>'• '+s.t),on('fast')&&'• Экспресс за 3 часа','Сумма: '+(tg(total()[0])+' ('+eq(total()[0])+')').replace(/\u00a0/g,' '),'','Имя: '+v('nm'),'Дата рождения: '+ru(v('bd')),v('tm')&&'Время рождения: '+v('tm'),v('pl')&&'Город рождения: '+v('pl'),on('pair')&&`Партнёр: ${v('nm2')}, ${ru(v('bd2'))}${v('tm2')?', '+v('tm2'):''}`,v('q')&&'Вопрос: '+v('q')].filter((x,i)=>x||i==L.length+3).join('\n');
  $('out').textContent=t;$('copy').textContent='Скопировать';
  const u=encodeURIComponent(t);$('links').innerHTML=`<a class="btn yel" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${u}">Открыть WhatsApp</a>`;
  $('dh').focus()});
