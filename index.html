@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Numpsyc онлайн-разборы</title>
-<meta name="claude:search" content="Numpsyc, сайт онлайн-разборов по дате рождения: квадрат Пифагора, совместимость пар, Human Design по бодиграфу, астрологический прогноз два комплекса и экспресс за 3 часа, с ценами в тенге, рублях и сомах. Посетитель считает свою психоматрицу, собирает заявку с суммой и отправляет её в WhatsApp, читает отзывы клиентов. Жёлтый первый экран, светлые скруглённые карточки. Лендинг, landing page, numerology.">
+<meta name="claude:search" content="Numpsyc, сайт онлайн-разборов по дате рождения: квадрат Пифагора, совместимость пар, Human Design по бодиграфу, астрологический прогноз два комплекса и экспресс за 3 часа, с ценами в тенге, рублях и сомах. Посетитель считает свою психоматрицу, отмечает интересующие разборы и пишет в WhatsApp, Instagram или TikTok, читает отзывы клиентов. Жёлтый первый экран, светлые скруглённые карточки. Лендинг, landing page, numerology.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Vollkorn:wght@600;700&display=swap">
@@ -26,7 +26,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 .hero p{font-size:19px}
 .calc{background:#fff;border-radius:28px;padding:clamp(18px,2.6vw,30px);box-shadow:0 18px 0 #e3c84d}
 label{display:block;font-weight:500}
-input[type=text],input[type=date],input[type=time],textarea{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid #b9b8ae;border-radius:14px;background:#fff;color:var(--ink);font:16px "Golos Text",sans-serif}
+input[type=date]{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid #b9b8ae;border-radius:14px;background:#fff;color:var(--ink);font:16px "Golos Text",sans-serif}
 .sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 14px}
 .sq button{min-height:92px;padding:10px 4px;border:0;border-radius:16px;background:var(--sand);color:var(--ink);font:14px "Golos Text",sans-serif;cursor:pointer}
 .sq strong{display:block;font:700 clamp(20px,2.5vw,29px)/1.25 Vollkorn,serif;font-variant-numeric:lining-nums}
@@ -48,28 +48,31 @@ input[type=text],input[type=date],input[type=time],textarea{width:100%;min-heigh
 .eq{margin:0 0 6px;font-size:14px;color:#54575e}.price+.eq{margin-top:0}.eq span{white-space:nowrap}.note{font-size:14px;color:var(--soft)}.fmt{font-size:19px;font-weight:500;margin-top:26px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0;margin:0;list-style:none}
 .steps li{border-top:4px solid var(--yel);padding-top:18px}
-.order{background:var(--mint);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
-form{background:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.w{grid-column:1/-1}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0 0 6px}
-.ch{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:400}.ch input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.order{background:var(--mint)}.order h2{margin-bottom:0}.order>p{font-size:19px;margin-bottom:28px}
+fieldset{border:0;margin:0 0 14px;padding:clamp(20px,3vw,32px);background:#fff;border-radius:24px}legend{float:left;padding:0;width:100%;font:700 25px/1.1 Vollkorn,serif;margin-bottom:12px}
+#checks{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
+.ch{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400;cursor:pointer}.ch input{width:22px;height:22px;accent-color:var(--ink);flex:none;margin:0}
 small{display:block;font-size:14px;color:var(--soft);font-weight:400}
-#err{color:#a8301c;font-weight:500;margin:0}#err:empty{display:none}
-#out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sand);border-radius:14px;padding:16px;font:16px/1.5 "Golos Text",sans-serif;margin:10px 0}
-#done .btn{margin:0 8px 8px 0}[hidden]{display:none!important}
+.chan{display:flex;align-items:center;gap:clamp(14px,2vw,22px);background:#fff;border-radius:24px;padding:clamp(16px,2.2vw,26px);margin-top:14px;text-decoration:none;transition:transform .15s}
+.chan:hover{transform:translateX(6px)}.chan strong{font-size:20px;font-weight:600}.chan small{font-size:15px}.chan>span:nth-child(2){flex:1}.chan em{font-style:normal;white-space:nowrap}
+.ico{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center}.ico svg{width:32px;height:32px;fill:#fff;overflow:visible}
+.wa{background:#25d366}.tt{background:#000}.ig{background:radial-gradient(circle at 28% 105%,#fdd55b 8%,#ff7a3d 32%,#e1306c 58%,#833ab4 100%)}
+.go{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rev{background:var(--yel)}.rev h2{margin-bottom:0}.rev div{columns:3;column-gap:28px;margin-top:32px}.rev img{display:block;height:auto;max-width:100%;break-inside:avoid;margin-bottom:26px}
 footer{background:var(--ink);color:#fff}footer p{color:#d9dade}footer b{font:700 25px Vollkorn,serif}
 @media(max-width:1000px){.rev div{columns:2}}@media(max-width:600px){.rev div{columns:1}}
-@media(max-width:860px){.hero,.order,.serv article,.packs,.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}nav b{width:100%;margin-bottom:6px}nav{gap:0 13px}nav a{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.hero,.serv article,.packs,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#checks{grid-template-columns:minmax(0,1fr)}.chan em{display:none}}
+@media(max-width:480px){nav b{width:100%;margin-bottom:6px}nav{gap:0 13px}nav a{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chan{transition:none}.chan:hover{transform:none}}
 </style></head><body>
 <header class="band top">
-<nav aria-label="Главное меню"><b><img src="avatar.webp" alt="" width="400" height="400">Numpsyc</b><a href="#uslugi">Услуги</a><a href="#kompleksy">Комплексы</a><a href="#otzyvy">Отзывы</a><a href="#zayavka">Заявка</a></nav>
+<nav aria-label="Главное меню"><b><img src="avatar.webp" alt="" width="400" height="400">Numpsyc</b><a href="#uslugi">Услуги</a><a href="#kompleksy">Комплексы</a><a href="#otzyvy">Отзывы</a><a href="#svyaz">Связь</a></nav>
 <div class="hero"><div>
 <h1>Узнайте себя, свои сильные стороны и постройте гармоничные отношения</h1>
 <p>Индивидуальные онлайн-разборы на стыке психологии, нумерологии (квадрат Пифагора), Human Design и астрологии.</p>
 <p>Получите пошаговую инструкцию к своей жизни, отношениям и финансам.</p>
-<p><a class="btn" href="#zayavka">Заказать разбор</a></p></div>
+<p><a class="btn" href="#svyaz">Заказать разбор</a></p></div>
 <div class="calc"><label for="born">Дата рождения <small id="ex">Сейчас показан пример, поставьте свою дату</small></label>
 <input type="date" id="born" value="1985-07-15" min="1900-01-01">
 <div class="sq" id="sq"></div><p id="say" aria-live="polite"></p></div>
@@ -94,31 +97,20 @@ footer{background:var(--ink);color:#fff}footer p{color:#d9dade}footer b{font:700
 </div></section>
 
 <section class="band"><h2>Как оформить заказ</h2><ol class="steps">
-<li><h3>Выберите разбор</h3><p>Один или комплекс из двух. Стоимость сразу видна в форме заявки.</p></li>
+<li><h3>Выберите разбор</h3><p>Один или комплекс из двух. Отметьте нужное в разделе «Связь».</p></li>
 <li><h3>Напишите мне в WhatsApp</h3><p>Для анализа личности и совместимости нужны имя и дата рождения, а также время, если знаете. Для Human Design и прогноза: имя, точная дата, время и город рождения.</p></li>
 <li><h3>Получите разбор онлайн</h3><p>Анализ личности готов за 1–3 дня, астрологический прогноз за 2 дня. Если нужно быстрее, закажите экспресс за 3 часа. Файл придёт в Word или PDF.</p></li></ol></section>
 
-<section class="band order" id="zayavka"><div><h2>Соберите заявку</h2>
-<p>Отметьте разборы и заполните данные. Сайт составит сообщение и откроет его в WhatsApp, вам останется нажать «Отправить».</p>
-<p>Или напишите сразу: <a href="https://wa.me/77471719588" target="_blank" rel="noopener"><strong>+7 747 171 9588</strong></a></p>
-<p>Введённые данные сайт никуда не передаёт, пока вы сами не откроете WhatsApp.</p></div>
-<form id="form" novalidate>
-<fieldset class="w"><legend>Что вас интересует</legend><div id="checks"></div></fieldset>
-<label for="nm">Имя<input type="text" id="nm" autocomplete="given-name"></label>
-<label for="bd">Дата рождения<input type="date" id="bd" min="1900-01-01"></label>
-<label for="tm">Время рождения<input type="time" id="tm"><small id="tmh"></small></label>
-<label for="pl">Город рождения<input type="text" id="pl"><small id="plh"></small></label>
-<label for="nm2" class="two">Имя партнёра<input type="text" id="nm2"></label>
-<label for="bd2" class="two">Дата рождения партнёра<input type="date" id="bd2" min="1900-01-01"></label>
-<label for="tm2" class="two">Время рождения партнёра<input type="time" id="tm2"><small>Если знаете</small></label>
-<label for="q" class="w">Ваш вопрос <small>По желанию</small><textarea id="q" rows="3"></textarea></label>
-<p id="total" class="w" aria-live="polite"></p><p id="err" class="w" role="alert"></p>
-<div class="w"><button class="btn yel">Составить сообщение</button></div>
-<div class="w" id="done" hidden><strong id="dh" tabindex="-1">Сообщение готово, осталось отправить</strong><div id="out"></div><span id="links"></span><button type="button" class="btn" id="copy">Скопировать</button></div>
-</form></section>
+<section class="band order" id="svyaz"><h2>Связь</h2>
+<p>Отметьте, что вас интересует, и напишите в удобный канал.</p>
+<fieldset><legend>Что вас интересует</legend><div id="checks"></div></fieldset>
+<a class="chan" id="wa" href="https://wa.me/message/TGFEEUEPDYDAJ1" target="_blank" rel="noopener"><span class="ico wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span><strong>WhatsApp</strong><small id="wa-d">Заказать разбор или задать вопрос</small></span><em>+7 747 171 9588</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a class="chan" id="ig" href="https://www.instagram.com/numpsyc" target="_blank" rel="noopener"><span class="ico ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span><strong>Instagram</strong><small id="ig-d">Посты, истории и личные сообщения</small></span><em>@numpsyc</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a class="chan" id="tt" href="https://www.tiktok.com/@numpsyc" target="_blank" rel="noopener"><span class="ico tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25f4ee" transform="translate(-.9 -.7)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fe2c55" transform="translate(.9 .7)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span><strong>TikTok</strong><small id="tt-d">Короткие видео</small></span><em>@numpsyc</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</section>
 
 </main>
-<footer class="band"><b>Numpsyc</b><p>WhatsApp: <a href="https://wa.me/77471719588" target="_blank" rel="noopener">+7 747 171 9588</a></p><p>Разборы носят информационный характер и не заменяют консультацию врача, психотерапевта, юриста или финансового специалиста.</p><p><a href="#zayavka">Перейти к заявке</a></p></footer>
+<footer class="band"><b>Numpsyc</b><p>WhatsApp: <a href="https://wa.me/77471719588" target="_blank" rel="noopener">+7 747 171 9588</a></p><p>Разборы носят информационный характер и не заменяют консультацию врача, психотерапевта, юриста или финансового специалиста.</p><p><a href="#svyaz">Связаться</a></p></footer>
 
 <script>{
 // Номер WhatsApp: только цифры, с кодом страны
@@ -147,7 +139,7 @@ const cost=(p,o)=>`<p class="price">${tg(p)}${o?` <s>${tg(o)}</s>`:''}</p><p cla
 const by=i=>S.find(s=>s.id==i);
 $('serv').innerHTML=S.map(s=>`<article style="background:var(${s.c})"><div><svg viewBox="0 0 200 200" fill="none" aria-hidden="true">${s.v}</svg><h3>${s.t}</h3><p>${s.d}</p>${cost(s.p,s.old)}<p class="need">${s.n}</p><button class="btn" data-pick="${s.id}" aria-label="Заказать: ${s.t}">Заказать</button></div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('packs').innerHTML=P.map(([t,a,p,o,d])=>`<article><h3>${t}</h3><p>${d}</p>${cost(p,o)}<p>Экономия ${tg(o-p)}<small>${eq(o-p)}</small></p><button class="btn yel" data-pick="${a}" aria-label="Заказать комплекс: ${t}">Заказать комплекс</button></article>`).join('')+`<article class="fast"><h3>Экспресс за 3 часа</h3><p>Нужно срочно? Добавьте экспресс к заказу, и разбор будет готов в течение 3 часов.</p><p class="price">+${tg(FAST)}</p><p class="eq">${eq(FAST)}</p><p>К стоимости заказа</p><button class="btn yel" id="addfast">Добавить экспресс</button></article>`;
-$('checks').innerHTML=S.map(s=>`<label class="ch"><input type="checkbox" id="s-${s.id}"><span>${s.t}<small>${tg(s.p)} (${eq(s.p)})</small></span></label>`).join('')+`<label class="ch"><input type="checkbox" id="s-fast"><span>Экспресс за 3 часа<small>+${tg(FAST)} (${eq(FAST)})</small></span></label>`;
+$('checks').innerHTML=S.map(s=>`<label class="ch"><input type="checkbox" id="s-${s.id}"><span>${s.t}</span></label>`).join('')+`<label class="ch"><input type="checkbox" id="s-fast"><span>Экспресс за 3 часа</span></label>`;
 
 // Квадрат Пифагора, классический расчёт
 const sum=n=>[...String(Math.abs(n))].reduce((a,d)=>a+ +d,0);
@@ -163,27 +155,16 @@ $('born').addEventListener('input',draw);
 $('sq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.n;draw();$('sq').querySelector(`[data-n="${sel}"]`).focus()}});
 draw();
 
-const on=i=>$('s-'+i).checked;
-const exact=()=>on('body')||on('astro');
-// Сумма: применяется один самый выгодный комплекс
-const total=()=>{const full=S.reduce((a,s)=>a+(on(s.id)?s.p:0),0),off=Math.max(0,...P.filter(p=>p[1].every(on)).map(p=>p[3]-p[2]));return [full?full-off+(on('fast')?FAST:0):0,off]};
-const sync=()=>{const [t,o]=total();$('total').innerHTML=t?`Итого: <b>${tg(t)}</b>${o?`, скидка за комплекс ${tg(o)}`:''}<small>${eq(t)}</small>`:'';document.querySelectorAll('.two').forEach(e=>e.hidden=!on('pair'));
- $('tmh').textContent=exact()?'Обязательно для выбранного разбора':'Если знаете';$('plh').textContent=exact()?'Обязательно для выбранного разбора':'По желанию';};
-$('form').addEventListener('input',()=>{sync();$('done').hidden=true;$('err').textContent=''});
-$('form').addEventListener('change',sync);sync();
+const on=i=>$('s-'+i).checked,WALINK=$('wa').href,WASUB=$('wa-d').textContent;
+// Ничего не отмечено: обычная ссылка WhatsApp. Есть отметки: чат по номеру с готовым текстом
+const sync=()=>{const L=[...S.filter(s=>on(s.id)).map(s=>s.t),...(on('fast')?['Экспресс за 3 часа']:[])];
+ $('wa').href=L.length?`https://wa.me/${WA}?text=${encodeURIComponent('Здравствуйте! Меня интересует:\n'+L.map(t=>'• '+t).join('\n'))}`:WALINK;
+ $('wa-d').textContent=L.length?'Выбранное уже будет в сообщении':WASUB};
+$('checks').addEventListener('change',sync);sync();
+const go=()=>{$('svyaz').scrollIntoView();$('s-matrix').focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const a=b.dataset.pick.split(',');
- S.forEach(s=>{const c=$('s-'+s.id),w=a.includes(s.id);if(c.checked!=w){c.checked=w;c.dispatchEvent(new Event('input',{bubbles:true}))}});
- $('zayavka').scrollIntoView();$('nm').focus({preventScroll:true})});
-$('addfast').addEventListener('click',()=>{if(!on('fast'))$('s-fast').click();$('zayavka').scrollIntoView();$('s-matrix').focus({preventScroll:true})});
-const ru=v=>v.split('-').reverse().join('.');
-$('form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),L=S.filter(s=>on(s.id));
- const bad=!L.length?['s-matrix','Отметьте хотя бы один разбор.']:!v('nm')?['nm','Напишите имя.']:!v('bd')?['bd','Укажите дату рождения.']:exact()&&!v('tm')?['tm','Для этого разбора нужно точное время рождения.']:exact()&&!v('pl')?['pl','Для этого разбора нужен город рождения.']:on('pair')&&!v('nm2')?['nm2','Напишите имя партнёра.']:on('pair')&&!v('bd2')?['bd2','Укажите дату рождения партнёра.']:0;
- $('done').hidden=!!bad;$('err').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return}
- const t=['Здравствуйте! Хочу заказать:',...L.map(s=>'• '+s.t),on('fast')&&'• Экспресс за 3 часа','Сумма: '+(tg(total()[0])+' ('+eq(total()[0])+')').replace(/\u00a0/g,' '),'','Имя: '+v('nm'),'Дата рождения: '+ru(v('bd')),v('tm')&&'Время рождения: '+v('tm'),v('pl')&&'Город рождения: '+v('pl'),on('pair')&&`Партнёр: ${v('nm2')}, ${ru(v('bd2'))}${v('tm2')?', '+v('tm2'):''}`,v('q')&&'Вопрос: '+v('q')].filter((x,i)=>x||i==L.length+3).join('\n');
- $('out').textContent=t;$('copy').textContent='Скопировать';
- const u=encodeURIComponent(t);$('links').innerHTML=`<a class="btn yel" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${u}">Открыть WhatsApp</a>`;
- $('dh').focus()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Скопировано'}catch{getSelection().selectAllChildren($('out'));$('copy').textContent='Текст выделен, скопируйте его'}});
+ S.forEach(s=>{const c=$('s-'+s.id);if(c.checked!=a.includes(s.id))c.click()});go()});
+$('addfast').addEventListener('click',()=>{if(!on('fast'))$('s-fast').click();go()});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
